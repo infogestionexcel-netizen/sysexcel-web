@@ -1,0 +1,1639 @@
+<!DOCTYPE html>
+<html lang="es"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sistemas Automáticos a Medida — Pago Único y Excel a Sistema</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%20100%20100%27%3E%3Cdefs%3E%3ClinearGradient%20id%3D%27g%27%20x1%3D%270%25%27%20y1%3D%270%25%27%20x2%3D%27100%25%27%20y2%3D%27100%25%27%3E%3Cstop%20offset%3D%270%25%27%20stop-color%3D%27%230f172a%27%2F%3E%3Cstop%20offset%3D%27100%25%27%20stop-color%3D%27%232564cf%27%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Ccircle%20cx%3D%2750%27%20cy%3D%2750%27%20r%3D%2750%27%20fill%3D%27url(%23g)%27%2F%3E%3Cpolyline%20points%3D%2740%2C30%2020%2C50%2040%2C70%27%20fill%3D%27none%27%20stroke%3D%27%23ffffff%27%20stroke-width%3D%2710%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%2F%3E%3Cpolyline%20points%3D%2760%2C30%2080%2C50%2060%2C70%27%20fill%3D%27none%27%20stroke%3D%27%237dd3fc%27%20stroke-width%3D%2710%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%2F%3E%3C%2Fsvg%3E">
+  <meta name="description" content="Creamos sistemas automáticos a medida para cada cliente y necesidad, con pago único. Actualizamos tu Excel a un sistema rápido y profesional. Pedí tu cotización y mirá cómo se vería.">
+  <style>
+    :root {
+      --surface-light: #f4f5f7;
+      --surface-hover: #eaecef;
+      --surface-active: #e3ecf8;
+      --accent: #2564cf;
+      --accent-hover: #1d53b0;
+      --accent-text: #1d4ed8;
+      --accent-tint: rgba(37, 100, 207, 0.12);
+      --accent-border: rgba(37, 100, 207, 0.28);
+      --accent-ring: rgba(37, 100, 207, 0.16);
+      --wa-green: #25d366;
+      --wa-green-dark: #1da851;
+      --text-primary: #1f2328;
+      --text-secondary: #5c6470;
+      --border-subtle: rgba(0, 0, 0, 0.08);
+      --glass-dark: rgba(24, 34, 42, 0.56);
+      --glass-card: rgba(255, 255, 255, 0.88);
+      --glass-btn: rgba(255, 255, 255, 0.76);
+      --glass-btn-hover: rgba(255, 255, 255, 0.95);
+      --radius-lg: 14px;
+      --radius-md: 10px;
+      --shadow-card: 0 8px 24px rgba(0, 0, 0, 0.14);
+      --font-sans: "Segoe UI Variable", "Segoe UI", -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; overflow-x: hidden; }
+
+    body {
+      font-family: var(--font-sans);
+      color: var(--text-primary);
+      background: var(--surface-light);
+      -webkit-font-smoothing: antialiased;
+      line-height: 1.5;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    /* Fondo fijo Amanecer */
+    .theme-bg {
+      position: relative;
+      background: linear-gradient(175deg, #276e78 0%, #3d8891 40%, #a5a59f 72%, #e6c6b5 100%);
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1160px;
+      margin: 0 auto;
+      padding: 0 24px;
+      position: relative;
+    }
+
+    /* ================= CAPA DE IMÁGENES FLOTANTES ================= */
+    .floating-layer {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+    }
+    .floating-sticker {
+      pointer-events: none;
+      user-select: none;
+      transform-origin: center center;
+    }
+    .floating-sticker img,
+    .floating-sticker svg {
+      width: 100%;
+      height: auto;
+      display: block;
+      pointer-events: none;
+    }
+    @keyframes pmHeartbeat {
+      0%, 100% { transform: scale(1); }
+      25% { transform: scale(var(--hb-scale, 1.12)); }
+      45% { transform: scale(1); }
+      65% { transform: scale(calc(1 + (var(--hb-scale, 1.12) - 1) * 0.65)); }
+    }
+    .floating-sticker .heartbeat-on {
+      animation: pmHeartbeat var(--hb-speed, 1.2s) ease-in-out infinite;
+    }
+
+    /* ================= NOTIFICACIÓN PUBLICITARIA ================= */
+    .promo-notif {
+      position: fixed;
+      left: 22px;
+      bottom: 22px;
+      z-index: 88;
+      width: 332px;
+      max-width: calc(100vw - 28px);
+      background: rgba(20, 32, 39, 0.88);
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      border-radius: 18px;
+      overflow: hidden;
+      color: #ffffff;
+      box-shadow: 0 22px 50px rgba(0, 0, 0, 0.34);
+      display: flex;
+      flex-direction: column;
+      animation: notifIn 0.35s ease-out;
+    }
+    @keyframes notifIn {
+      from { opacity: 0; transform: translateY(18px) scale(0.96); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .promo-notif.hidden-notif { display: none !important; }
+    .promo-notif-close {
+      position: absolute;
+      top: 10px; right: 10px;
+      z-index: 4;
+      width: 28px; height: 28px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      background: rgba(15, 23, 42, 0.72);
+      backdrop-filter: blur(8px);
+      color: #ffffff;
+      font-size: 16px;
+      line-height: 1;
+      cursor: pointer;
+      display: flex; align-items: center; justify-content: center;
+      transition: background 0.15s ease;
+    }
+    .promo-notif-close:hover { background: var(--accent); }
+    .promo-carousel {
+      position: relative;
+      width: 100%;
+      height: 152px;
+      background: #101a21;
+      overflow: hidden;
+    }
+    .promo-carousel-slide {
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      transition: opacity 0.6s ease;
+    }
+    .promo-carousel-slide.active { opacity: 1; }
+    .promo-carousel-slide img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .promo-carousel-grad {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(20, 32, 39, 0.85) 0%, transparent 55%);
+      pointer-events: none;
+    }
+    .promo-carousel-dots {
+      position: absolute;
+      bottom: 8px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 3;
+      display: flex; gap: 5px;
+      background: rgba(0, 0, 0, 0.45);
+      padding: 4px 8px;
+      border-radius: 20px;
+    }
+    .promo-carousel-dots button {
+      width: 6px; height: 6px;
+      border-radius: 50%;
+      border: none;
+      background: rgba(255, 255, 255, 0.4);
+      cursor: pointer;
+      padding: 0;
+      transition: width 0.2s ease, background 0.2s ease;
+    }
+    .promo-carousel-dots button.active { width: 16px; border-radius: 4px; background: #fde047; }
+    .promo-notif-body { padding: 14px 16px 16px; display: flex; flex-direction: column; gap: 7px; }
+    .promo-notif-badge {
+      align-self: flex-start;
+      background: rgba(37, 100, 207, 0.28);
+      border: 1px solid rgba(96, 165, 250, 0.55);
+      color: #bfdbfe;
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+      padding: 2px 9px;
+      border-radius: 20px;
+    }
+    .promo-notif-title { font-size: 15.5px; font-weight: 700; line-height: 1.25; color: #ffffff; }
+    .promo-notif-text { font-size: 12.8px; color: rgba(255, 255, 255, 0.85); line-height: 1.42; }
+    .promo-notif-wa {
+      margin-top: 4px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      background: var(--wa-green);
+      color: #ffffff;
+      padding: 10px 14px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 700;
+      text-decoration: none;
+      transition: background 0.15s ease, transform 0.15s ease;
+    }
+    .promo-notif-wa:hover { background: var(--wa-green-dark); transform: translateY(-1px); }
+
+    /* ================= NAVBAR SUPERIOR ================= */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 60;
+      background: rgba(244, 245, 247, 0.88);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+    .navbar-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      height: 68px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      text-decoration: none;
+      color: var(--text-primary);
+      min-width: 0;
+    }
+    .brand-logo-slot {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      overflow: hidden;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, #0f172a, #2564cf);
+      box-shadow: 0 3px 10px var(--accent-tint);
+    }
+    .brand-logo-slot img,
+    .brand-logo-slot svg {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .brand-text { min-width: 0; }
+    .brand-text strong {
+      display: block;
+      font-size: 15px;
+      font-weight: 700;
+      line-height: 1.15;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .brand-text span {
+      display: block;
+      font-size: 12px;
+      color: var(--text-secondary);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .nav-links { display: flex; align-items: center; gap: 4px; }
+    .nav-links a {
+      text-decoration: none;
+      color: var(--text-primary);
+      font-size: 13.5px;
+      font-weight: 600;
+      padding: 8px 12px;
+      border-radius: 7px;
+      transition: background 0.15s ease, color 0.15s ease;
+      white-space: nowrap;
+    }
+    .nav-links a:hover { background: var(--surface-hover); color: var(--accent); }
+    .nav-actions { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+
+    .btn-primary-solid {
+      background: var(--accent);
+      color: #ffffff;
+      border: none;
+      padding: 9px 16px;
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 13.5px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      text-decoration: none;
+      box-shadow: 0 3px 10px var(--accent-tint);
+      transition: background 0.15s ease, transform 0.12s ease;
+      white-space: nowrap;
+    }
+    .btn-primary-solid:hover { background: var(--accent-hover); transform: translateY(-1px); }
+
+    .mobile-toggle {
+      display: none;
+      width: 36px; height: 36px;
+      border-radius: 8px;
+      border: 1px solid var(--border-subtle);
+      background: #ffffff;
+      align-items: center; justify-content: center;
+      cursor: pointer;
+      color: var(--text-primary);
+    }
+    .mobile-drawer {
+      display: none;
+      flex-direction: column;
+      gap: 4px;
+      padding: 10px 24px 16px;
+      border-top: 1px solid var(--border-subtle);
+      background: var(--surface-light);
+    }
+    .mobile-drawer.open { display: flex; }
+    .mobile-drawer a {
+      text-decoration: none;
+      color: var(--text-primary);
+      font-size: 14px;
+      font-weight: 600;
+      padding: 9px 10px;
+      border-radius: 7px;
+    }
+    .mobile-drawer a:hover { background: var(--surface-hover); }
+
+    /* ================= HERO PORTADA ================= */
+    .hero { padding: 62px 0 70px; color: #ffffff; }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 38px;
+      align-items: center;
+    }
+    .hero-copy-col { position: relative; z-index: 20; }
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(24, 34, 42, 0.56);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: #ffffff;
+      margin-bottom: 18px;
+      animation: dropRipple 2.4s ease-out infinite;
+    }
+    @keyframes dropRipple {
+      0%   { box-shadow: 0 0 0 0 rgba(56, 189, 248, 0.62); }
+      60%  { box-shadow: 0 0 0 11px rgba(0, 0, 0, 0); }
+      100% { box-shadow: 0 0 0 14px rgba(0, 0, 0, 0); }
+    }
+    .hero h1 {
+      font-size: clamp(30px, 4.3vw, 48px);
+      font-weight: 700;
+      line-height: 1.12;
+      letter-spacing: -0.6px;
+      text-shadow: 0 2px 14px rgba(0, 0, 0, 0.22);
+      margin-bottom: 16px;
+    }
+    .hero-lead {
+      font-size: 16.5px;
+      color: rgba(255, 255, 255, 0.95);
+      line-height: 1.55;
+      max-width: 580px;
+      text-shadow: 0 1px 6px rgba(0, 0, 0, 0.18);
+      margin-bottom: 26px;
+    }
+    .hero-cta-row { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 24px; }
+    .glass-cta-main {
+      height: 46px;
+      padding: 0 22px;
+      border-radius: 9px;
+      border: 1px solid rgba(255, 255, 255, 0.38);
+      background: var(--accent);
+      color: #ffffff;
+      font-family: inherit;
+      font-size: 14.5px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      text-decoration: none;
+      cursor: pointer;
+      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.24);
+      transition: background 0.15s ease, transform 0.12s ease;
+    }
+    .glass-cta-main:hover { background: var(--accent-hover); transform: translateY(-2px); }
+    .glass-cta-sec {
+      height: 46px;
+      padding: 0 20px;
+      border-radius: 9px;
+      border: 1px solid rgba(255, 255, 255, 0.45);
+      background: var(--glass-btn);
+      backdrop-filter: blur(12px);
+      color: #1f2328;
+      font-family: inherit;
+      font-size: 14.5px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      cursor: pointer;
+      text-decoration: none;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.14);
+      transition: background 0.15s ease, transform 0.12s ease;
+    }
+    .glass-cta-sec:hover { background: var(--glass-btn-hover); transform: translateY(-2px); }
+
+    .hero-checks {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      font-size: 13.5px;
+      font-weight: 600;
+      color: rgba(255, 255, 255, 0.96);
+    }
+    .hero-checks span { display: inline-flex; align-items: center; gap: 6px; }
+
+    .hero-photo-card {
+      position: relative;
+      z-index: 10;
+      background: var(--glass-card);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border-radius: 16px;
+      border: 1px solid rgba(255, 255, 255, 0.7);
+      box-shadow: 0 20px 44px rgba(0, 0, 0, 0.24);
+      overflow: hidden;
+      color: var(--text-primary);
+    }
+    .hero-photo-wrap {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      background: linear-gradient(135deg, #276e78, #2564cf);
+      overflow: hidden;
+    }
+    .hero-photo-wrap img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .hero-photo-tag {
+      position: absolute;
+      bottom: 12px; left: 12px;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(8px);
+      color: var(--accent-text);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 6px 12px;
+      border-radius: 999px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.18);
+    }
+    .hero-photo-body { padding: 18px 20px; }
+    .hero-photo-body h3 { font-size: 16.5px; font-weight: 700; margin-bottom: 5px; }
+    .hero-photo-body p { font-size: 13.5px; color: var(--text-secondary); margin-bottom: 14px; }
+    .hero-photo-foot {
+      padding-top: 12px;
+      border-top: 1px solid var(--border-subtle);
+      display: flex; align-items: center; justify-content: space-between;
+      font-size: 13px;
+    }
+    .pill-accent {
+      background: var(--surface-active);
+      color: var(--accent-text);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 20px;
+    }
+
+    /* ================= SECCIONES GENERALES ================= */
+    .section { padding: 66px 0; position: relative; }
+    .section-light { background: var(--surface-light); }
+    .section-white {
+      background: #ffffff;
+      border-top: 1px solid var(--border-subtle);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+    .section-header {
+      position: relative;
+      z-index: 20;
+      text-align: center;
+      max-width: 700px;
+      margin: 0 auto 38px;
+    }
+    .section-eyebrow {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      color: var(--accent-text);
+      background: var(--surface-active);
+      padding: 4px 12px;
+      border-radius: 20px;
+      margin-bottom: 10px;
+    }
+    .section-header h2 {
+      font-size: clamp(24px, 3.2vw, 34px);
+      font-weight: 700;
+      letter-spacing: -0.4px;
+      margin-bottom: 10px;
+    }
+    .section-header p { font-size: 15.5px; color: var(--text-secondary); }
+    .section-header.on-bg h2,
+    .section-header.on-bg p {
+      color: #ffffff;
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.22);
+    }
+    .section-header.on-bg p { opacity: 0.94; }
+    .section-header.on-bg .section-eyebrow { background: rgba(255, 255, 255, 0.92); color: var(--accent-text); }
+
+    /* ================= BENEFICIOS (4 PILARES) ================= */
+    .pillars-grid {
+      position: relative;
+      z-index: 10;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 18px;
+    }
+    .pillar-card {
+      background: #ffffff;
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 22px 20px;
+      box-shadow: 0 4px 14px rgba(0,0,0,0.05);
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
+    }
+    .pillar-card:hover { transform: translateY(-4px); box-shadow: 0 12px 26px rgba(0,0,0,0.1); }
+    .pillar-icon {
+      width: 44px; height: 44px;
+      border-radius: 11px;
+      background: var(--accent);
+      color: #ffffff;
+      display: flex; align-items: center; justify-content: center;
+      margin-bottom: 14px;
+      box-shadow: 0 4px 12px var(--accent-tint);
+    }
+    .pillar-card h3 { font-size: 16px; font-weight: 700; margin-bottom: 7px; }
+    .pillar-card p { font-size: 13.5px; color: var(--text-secondary); line-height: 1.5; }
+
+    /* ================= GALERÍA GLASSMORPHISM ================= */
+    .filter-pills {
+      position: relative;
+      z-index: 20;
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 28px;
+    }
+    .filter-pill {
+      background: rgba(255, 255, 255, 0.78);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(255, 255, 255, 0.55);
+      color: var(--text-primary);
+      padding: 8px 16px;
+      border-radius: 999px;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.15s ease, transform 0.12s ease;
+    }
+    .filter-pill:hover { background: rgba(255, 255, 255, 0.96); transform: translateY(-1px); }
+    .filter-pill.active { background: var(--accent); color: #ffffff; border-color: rgba(255, 255, 255, 0.45); }
+
+    .cards-grid {
+      position: relative;
+      z-index: 10;
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+      gap: 22px;
+    }
+    .sys-card {
+      background: var(--glass-card);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-radius: var(--radius-lg);
+      border: 1px solid rgba(255, 255, 255, 0.65);
+      box-shadow: var(--shadow-card);
+      overflow: hidden;
+      cursor: pointer;
+      transition: transform 0.2s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.2s ease;
+      display: flex;
+      flex-direction: column;
+    }
+    .sys-card:hover { transform: translateY(-5px); box-shadow: 0 16px 32px rgba(0, 0, 0, 0.22); }
+    .thumb-wrap {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      background: linear-gradient(135deg, #e5ece9, #f3f6f4);
+      overflow: hidden;
+      border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+    }
+    .thumb-img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.35s ease; }
+    .sys-card:hover .thumb-img { transform: scale(1.04); }
+    .thumb-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(15, 23, 42, 0.58) 0%, rgba(15, 23, 42, 0.08) 55%, transparent 100%);
+      opacity: 0;
+      transition: opacity 0.18s ease;
+      display: flex; align-items: flex-end; justify-content: space-between;
+      padding: 12px 14px;
+      pointer-events: none;
+    }
+    .sys-card:hover .thumb-overlay { opacity: 1; }
+    .open-pill {
+      background: rgba(255, 255, 255, 0.96);
+      color: var(--accent-text);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 6px 12px;
+      border-radius: 20px;
+      display: inline-flex; align-items: center; gap: 5px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+    }
+    .sys-body { padding: 16px 17px; display: flex; flex-direction: column; gap: 7px; flex: 1; }
+    .sys-body h3 { font-size: 16px; font-weight: 700; }
+    .sys-body p { font-size: 13.5px; color: var(--text-secondary); line-height: 1.48; flex: 1; }
+    .sys-foot { margin-top: 8px; display: flex; align-items: center; justify-content: space-between; font-size: 11.5px; }
+    .cat-tag { background: var(--accent-tint); color: var(--accent-text); padding: 3px 10px; border-radius: 12px; font-weight: 600; }
+    .pay-tag { color: var(--accent-text); background: var(--surface-active); padding: 3px 10px; border-radius: 12px; font-weight: 700; }
+
+    /* ================= SECCIÓN EXCEL A SISTEMA ================= */
+    .excel-showcase {
+      position: relative;
+      z-index: 10;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 32px;
+      align-items: center;
+    }
+    .compare-stack { display: flex; flex-direction: column; gap: 14px; }
+    .compare-item {
+      background: var(--surface-light);
+      border: 1px solid var(--border-subtle);
+      border-radius: 12px;
+      padding: 16px 18px;
+      display: flex; align-items: flex-start; gap: 12px;
+    }
+    .compare-item.highlight { background: var(--surface-active); border-color: var(--accent-border); }
+    .compare-mark {
+      width: 28px; height: 28px;
+      border-radius: 8px;
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+    .compare-mark.bad { background: #fee2e2; color: #dc2626; }
+    .compare-mark.good { background: var(--accent); color: #ffffff; }
+    .excel-photo-card {
+      background: var(--surface-light);
+      border: 1px solid var(--border-subtle);
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.1);
+    }
+    .excel-photo-card img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; display: block; }
+    .excel-photo-caption { padding: 18px 20px; background: #ffffff; border-top: 1px solid var(--border-subtle); }
+    .excel-photo-caption strong { display: block; font-size: 15.5px; margin-bottom: 4px; color: var(--accent); }
+    .excel-photo-caption p { font-size: 13.5px; color: var(--text-secondary); }
+
+    /* ================= CÓMO TRABAJAMOS ================= */
+    .steps-grid {
+      position: relative;
+      z-index: 10;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 18px;
+    }
+    .step-card {
+      background: #ffffff;
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 22px 18px;
+      box-shadow: 0 4px 14px rgba(0,0,0,0.05);
+    }
+    .step-num {
+      width: 34px; height: 34px;
+      border-radius: 9px;
+      background: var(--accent);
+      color: #ffffff;
+      font-weight: 700;
+      font-size: 15px;
+      display: flex; align-items: center; justify-content: center;
+      margin-bottom: 12px;
+    }
+    .step-card h3 { font-size: 15.5px; font-weight: 700; margin-bottom: 6px; }
+    .step-card p { font-size: 13.5px; color: var(--text-secondary); line-height: 1.48; }
+
+    /* ================= COTIZACIÓN FINAL ================= */
+    .quote-section-grid {
+      position: relative;
+      z-index: 10;
+      display: grid;
+      grid-template-columns: 0.9fr 1.1fr;
+      gap: 32px;
+      align-items: center;
+    }
+    .dark-glass-panel {
+      background: var(--glass-dark);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      border-radius: 16px;
+      padding: 28px;
+      color: #ffffff;
+      box-shadow: 0 16px 38px rgba(0, 0, 0, 0.25);
+    }
+    .dark-glass-panel h2 { font-size: 27px; font-weight: 700; line-height: 1.2; margin-bottom: 12px; }
+    .dark-glass-panel p { font-size: 14.5px; color: rgba(255, 255, 255, 0.9); margin-bottom: 18px; }
+    .dark-list { list-style: none; display: flex; flex-direction: column; gap: 10px; font-size: 14px; }
+    .dark-list li { display: flex; align-items: center; gap: 9px; }
+
+    .quote-form-card {
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(18px);
+      border-radius: 16px;
+      border: 1px solid rgba(255, 255, 255, 0.78);
+      padding: 26px;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.22);
+    }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 14px; }
+    .form-group { display: flex; flex-direction: column; gap: 6px; margin-bottom: 14px; }
+    .form-row .form-group { margin-bottom: 0; }
+    .form-group label { font-size: 12.5px; font-weight: 600; color: var(--text-primary); }
+    .form-control {
+      padding: 10px 12px;
+      border: 1px solid #d1d5db;
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 13.5px;
+      outline: none;
+      background: #ffffff;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+    .form-control:focus { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-ring); }
+    textarea.form-control { min-height: 96px; resize: vertical; }
+    .form-actions { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 8px; }
+    .btn-whatsapp {
+      flex: 1;
+      background: var(--accent);
+      color: #ffffff;
+      border: none;
+      padding: 11px 18px;
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      transition: background 0.15s ease;
+    }
+    .btn-whatsapp:hover { background: var(--accent-hover); }
+    .btn-secondary {
+      background: #ffffff;
+      border: 1px solid #d1d5db;
+      color: var(--text-primary);
+      padding: 11px 16px;
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 13.5px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .btn-secondary:hover { background: #f3f4f6; }
+
+    /* ================= FOOTER ================= */
+    .footer {
+      background: #141820;
+      color: rgba(255, 255, 255, 0.82);
+      padding: 28px 0;
+      font-size: 13px;
+    }
+    .footer-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+    .footer-brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    /* ================= ÍCONO FLOTANTE FINO (ESQUINA INFERIOR DERECHA) ================= */
+    .wa-float-fine {
+      position: fixed;
+      right: 20px;
+      bottom: 20px;
+      z-index: 90;
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      background: rgba(37, 211, 102, 0.94);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 1.5px solid rgba(255, 255, 255, 0.55);
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.24);
+      transition: transform 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
+    }
+    .wa-float-fine:hover {
+      background: var(--wa-green-dark);
+      transform: translateY(-3px) scale(1.06);
+      box-shadow: 0 12px 28px rgba(37, 211, 102, 0.4);
+    }
+
+    /* ================= MODAL DETALLE PÚBLICO ================= */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.52);
+      backdrop-filter: blur(6px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 200;
+      padding: 16px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal {
+      background: #ffffff;
+      border-radius: 14px;
+      width: 100%;
+      max-width: 640px;
+      max-height: 92vh;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.3);
+      overflow: hidden;
+      animation: modalIn 0.18s ease-out;
+    }
+    @keyframes modalIn {
+      from { opacity: 0; transform: scale(0.96) translateY(8px); }
+      to { opacity: 1; transform: scale(1) translateY(0); }
+    }
+    .modal-header {
+      padding: 18px 22px;
+      border-bottom: 1px solid var(--border-subtle);
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    .modal-title { font-size: 17px; font-weight: 700; }
+    .modal-close {
+      background: none; border: none; width: 32px; height: 32px;
+      border-radius: 8px; cursor: pointer; color: var(--text-secondary);
+      display: flex; align-items: center; justify-content: center;
+    }
+    .modal-close:hover { background: #f3f4f6; color: var(--text-primary); }
+    .modal-body { padding: 20px 22px; overflow-y: auto; display: flex; flex-direction: column; gap: 14px; }
+    .modal-footer {
+      padding: 14px 22px;
+      border-top: 1px solid var(--border-subtle);
+      display: flex; align-items: center; justify-content: flex-end; gap: 10px;
+      background: #f9fafb;
+    }
+    .modal-photo { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 10px; background: var(--surface-light); }
+    .preview-features { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .preview-feat {
+      background: var(--surface-light);
+      padding: 9px 11px;
+      border-radius: 8px;
+      font-size: 13px;
+      display: flex; align-items: center; gap: 7px;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 82px;
+      right: 20px;
+      background: #1e293b;
+      color: #ffffff;
+      padding: 11px 18px;
+      border-radius: 9px;
+      font-size: 13px;
+      font-weight: 500;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.25);
+      z-index: 400;
+      opacity: 0;
+      transform: translateY(12px);
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      max-width: calc(100vw - 40px);
+    }
+    .toast.show { opacity: 1; transform: translateY(0); }
+
+    /* ================= RESPONSIVE MÓVIL Y TABLET ================= */
+    @media (max-width: 960px) {
+      .hero-grid, .excel-showcase, .quote-section-grid { grid-template-columns: 1fr; gap: 26px; }
+      .pillars-grid, .steps-grid { grid-template-columns: 1fr 1fr; }
+      .nav-links { display: none; }
+      .mobile-toggle { display: flex; }
+    }
+
+    @media (max-width: 640px) {
+      .container { padding: 0 16px; }
+      .navbar-inner { height: 62px; }
+      .brand-text span { display: none; }
+      .btn-primary-solid { padding: 8px 12px; font-size: 12.5px; }
+      .hero { padding: 38px 0 46px; }
+      .hero-cta-row { flex-direction: column; }
+      .glass-cta-main, .glass-cta-sec { width: 100%; }
+      .section { padding: 44px 0; }
+      .pillars-grid, .steps-grid, .form-row, .preview-features, .cards-grid { grid-template-columns: 1fr; }
+      .quote-form-card, .dark-glass-panel { padding: 20px 18px; }
+      .promo-notif { left: 12px; right: 12px; bottom: 78px; width: auto; }
+      .wa-float-fine { right: 14px; bottom: 14px; width: 46px; height: 46px; }
+      .footer-inner { flex-direction: column; align-items: flex-start; }
+    }
+  </style>
+
+  <!-- ESTILOS EXCLUSIVOS DEL EDITOR (SE ELIMINAN AUTOMÁTICAMENTE AL EXPORTAR) -->
+  
+</head>
+<body data-wa="5491171684761">
+
+  <!-- CAPA DE IMÁGENES FLOTANTES PERSONALIZADAS -->
+  <div class="floating-layer" id="floating-layer"></div>
+
+  <!-- NOTIFICACIÓN PUBLICITARIA ESTÉTICA (OPCIONAL DESDE EDITOR) -->
+  
+
+  <!-- BARRA DE NAVEGACIÓN -->
+  <header class="navbar">
+    <div class="container navbar-inner">
+      <a href="#inicio" class="brand">
+        <div class="brand-logo-slot" title="Logo"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <defs>
+    <linearGradient id="gBlue" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0f172a"></stop>
+      <stop offset="100%" stop-color="#2564cf"></stop>
+    </linearGradient>
+  </defs>
+  <circle cx="50" cy="50" r="50" fill="url(#gBlue)"></circle>
+  <text x="50" y="60" text-anchor="middle" fill="#ffffff" font-family="Segoe UI, Arial, sans-serif" font-size="29" font-weight="700" letter-spacing="1.5">SYS</text>
+</svg></div>
+        <div class="brand-text">
+          <strong class="">Sistemas a Medida</strong>
+          <span class="">Automatización • Pago Único</span>
+        </div>
+      </a>
+
+      <nav class="nav-links">
+        <a href="#beneficios" class="">Por qué elegirnos</a>
+        <a href="#ejemplos" class="">Qué creamos</a>
+        <a href="#excel" class="">Excel a Sistema</a>
+        <a href="#proceso" class="">Cómo trabajamos</a>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="#cotizar" class="btn-primary-solid">Pedir cotización</a>
+        <button type="button" class="mobile-toggle" id="mobile-toggle" aria-label="Menú">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="mobile-drawer" id="mobile-drawer">
+      <a href="#beneficios">Por qué elegirnos</a>
+      <a href="#ejemplos">Qué creamos</a>
+      <a href="#excel">Excel a Sistema</a>
+      <a href="#proceso">Cómo trabajamos</a>
+      <a href="#cotizar">Pedir cotización</a>
+    </div>
+  </header>
+
+  <!-- PORTADA PRINCIPAL (HERO) -->
+  <section class="hero theme-bg" id="inicio">
+    <div class="container hero-grid">
+      <div class="hero-copy-col">
+        <div class="hero-badge">
+          <span class="">✦ Sistemas 100% a medida • Pago único, tuyo para siempre</span>
+        </div>
+        <h1 class="">Creamos el sistema automático que tu negocio necesita</h1>
+        <p class="hero-lead">
+          ¿Cansado de sistemas enlatados que no se adaptan a vos o de pagar abonos todos los meses? Diseñamos la herramienta exacta para cada cliente y necesidad. También actualizamos tu Excel a un sistema rápido y automático.
+        </p>
+
+        <div class="hero-cta-row">
+          <a href="#cotizar" class="glass-cta-main">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>
+            <span class="">Pedí tu cotización y vista previa</span>
+          </a>
+          <a href="#ejemplos" class="glass-cta-sec">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg>
+            <span class="">Ver qué creamos</span>
+          </a>
+        </div>
+
+        <div class="hero-checks">
+          <span class="">✓ Te mostramos cómo se vería antes de empezar</span>
+          <span class="">✓ Sin cuotas mensuales</span>
+          <span class="">✓ De Excel a sistema</span>
+        </div>
+      </div>
+
+      <!-- Tarjeta fotográfica Glassmorphism del Hero -->
+      <div class="hero-photo-card">
+        <div class="hero-photo-wrap">
+          <img src="https://lh3.googleusercontent.com/d/1HrK9SN1DJS8urtFuyJVruWQ_Y171RWh3" alt="Gestión automática de datos y sistemas" onerror="this.style.opacity='0'" class="">
+          <span class="hero-photo-tag">Te mostramos cómo se vería tu sistema</span>
+        </div>
+        <div class="hero-photo-body">
+          <h3 class="">De planillas manuales a un sistema hecho para vos</h3>
+          <p class="">Pasamos tus cálculos, stock, ventas, turnos o planillas de Excel a una herramienta clara, automática y lista para usar todos los días.</p>
+          <div class="hero-photo-foot">
+            <span class="pill-accent">Pago único ✓</span>
+            <a href="#cotizar" style="color:var(--accent); font-weight:700; text-decoration:none;" class="">Quiero ver mi propuesta →</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- BENEFICIOS -->
+  <section class="section section-light" id="beneficios">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-eyebrow">Por qué elegirnos</span>
+        <h2 class="">Lo que necesites, lo creamos</h2>
+        <p class="">No te hacemos cambiar tu forma de trabajar: armamos el sistema alrededor de tu negocio.</p>
+      </div>
+
+      <div class="pillars-grid">
+        <div class="pillar-card">
+          <div class="pillar-icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="9"></circle><path d="M9 12l2 2 4-4"></path></svg>
+          </div>
+          <h3 class="">Pago único real</h3>
+          <p class="">Pagás una sola vez por tu sistema. Olvidate de alquileres mensuales, aumentos o pagar por usuario.</p>
+        </div>
+
+        <div class="pillar-card">
+          <div class="pillar-icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="3" width="7" height="7" rx="1.5"></rect><rect x="14" y="3" width="7" height="7" rx="1.5"></rect><rect x="3" y="14" width="7" height="7" rx="1.5"></rect><rect x="14" y="14" width="7" height="7" rx="1.5"></rect></svg>
+          </div>
+          <h3 class="">100% para cada cliente</h3>
+          <p class="">Cada negocio es distinto. Incluimos solo las pantallas, campos y automatizaciones que vos usás.</p>
+        </div>
+
+        <div class="pillar-card">
+          <div class="pillar-icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline></svg>
+          </div>
+          <h3 class="">Tu Excel a Sistema</h3>
+          <p class="">Actualizamos tus planillas de Excel actuales para convertirlas en un sistema limpio, rápido y sin errores.</p>
+        </div>
+
+        <div class="pillar-card">
+          <div class="pillar-icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg>
+          </div>
+          <h3 class="">Ves cómo se vería</h3>
+          <p class="">Pedís cotización y te armamos una vista previa visual para que veas cómo quedaría antes de confirmar.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- GALERÍA DE SOLUCIONES CON FOTOS DE STOCK Y GLASSMORPHISM -->
+  <section class="section theme-bg" id="ejemplos">
+    <div class="container">
+      <div class="section-header on-bg">
+        <span class="section-eyebrow">Soluciones reales</span>
+        <h2 class="">¿Qué podemos crear para vos?</h2>
+        <p class="">Explorá algunos ejemplos. Si necesitás algo distinto, también lo armamos a tu medida.</p>
+      </div>
+
+      <div class="filter-pills" id="filter-pills">
+        <button type="button" class="filter-pill active" data-filter="all">Todos</button>
+        <button type="button" class="filter-pill" data-filter="excel">Reemplazan Excel</button>
+        <button type="button" class="filter-pill" data-filter="comercio">Comercios y Stock</button>
+        <button type="button" class="filter-pill" data-filter="servicios">Turnos y Servicios</button>
+      </div>
+
+      <div class="cards-grid" id="cards-grid"></div>
+    </div>
+  </section>
+
+  <!-- SECCIÓN EXCEL A SISTEMA -->
+  <section class="section section-white" id="excel">
+    <div class="container excel-showcase">
+      <div>
+        <span class="section-eyebrow">Servicio estrella</span>
+        <h2 style="font-size: clamp(24px, 3vw, 32px); font-weight:700; margin-bottom:12px;" class="">Actualizamos tu Excel a un sistema automático</h2>
+        <p style="font-size:15px; color:var(--text-secondary); margin-bottom:20px;" class="">
+          Si tu empresa o emprendimiento hoy funciona a base de planillas enormes donde nadie quiere tocar nada por miedo a romper una fórmula, tenemos la solución.
+        </p>
+
+        <div class="compare-stack">
+          <div class="compare-item">
+            <div class="compare-mark bad">✕</div>
+            <div>
+              <strong style="display:block; font-size:14.5px; margin-bottom:2px;" class="">El problema de seguir en Excel</strong>
+              <span style="font-size:13px; color:var(--text-secondary);" class="">Archivos pesados, errores de fórmulas, datos duplicados, carga lenta desde el celular y resúmenes manuales.</span>
+            </div>
+          </div>
+          <div class="compare-item highlight">
+            <div class="compare-mark good">✓</div>
+            <div>
+              <strong style="display:block; font-size:14.5px; margin-bottom:2px;" class="">Tu nuevo sistema automático</strong>
+              <span style="font-size:13px; color:var(--text-secondary);" class="">Conservamos tu forma de trabajar, migramos tus datos y te damos botones claros, buscador veloz y reportes al instante.</span>
+            </div>
+          </div>
+        </div>
+
+        <div style="margin-top:22px;">
+          <a href="#cotizar" class="btn-primary-solid" id="cta-excel-quote">Quiero actualizar mi Excel →</a>
+        </div>
+      </div>
+
+      <div class="excel-photo-card">
+        <img src="https://lh3.googleusercontent.com/d/15E06ljqHjawc_y6mvDwb_lmJpCMRnCO_" alt="Actualización de planillas Excel a sistema automático" onerror="this.style.opacity='0'" class="">
+        <div class="excel-photo-caption">
+          <strong class="">Misma lógica que tu Excel, pero automático y profesional</strong>
+          <p class="">Nos mandás tu archivo o nos contás qué calculás, y te mostramos cómo se vería convertido en un sistema propio de pago único.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CÓMO TRABAJAMOS -->
+  <section class="section section-light" id="proceso">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-eyebrow">Paso a paso</span>
+        <h2 class="">Así creamos tu sistema</h2>
+        <p class="">Sin vueltas técnicas ni compromisos previos: primero ves cómo quedaría.</p>
+      </div>
+
+      <div class="steps-grid">
+        <div class="step-card">
+          <div class="step-num">1</div>
+          <h3 class="">Nos contás qué necesitás</h3>
+          <p class="">Nos explicás tu idea, tu problema diario o nos mandás el Excel que usás hoy.</p>
+        </div>
+        <div class="step-card">
+          <div class="step-num">2</div>
+          <h3 class="">Te mostramos cómo se vería</h3>
+          <p class="">Preparamos una vista previa visual pensada para tu negocio junto con el presupuesto cerrado.</p>
+        </div>
+        <div class="step-card">
+          <div class="step-num">3</div>
+          <h3 class="">Lo desarrollamos a medida</h3>
+          <p class="">Programamos cada automatización, cálculo, alerta o comprobante exactamente como lo pediste.</p>
+        </div>
+        <div class="step-card">
+          <div class="step-num">4</div>
+          <h3 class="">Pago único y listo</h3>
+          <p class="">Te entregamos tu sistema funcionando. Es 100% tuyo, sin abonos mensuales.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- COTIZACIÓN FINAL -->
+  <section class="section theme-bg" id="cotizar">
+    <div class="container quote-section-grid">
+      <div class="dark-glass-panel">
+        <span class="section-eyebrow" style="background:rgba(255,255,255,0.92);">Cotización sin cargo</span>
+        <h2 class="">Pedí tu presupuesto y mirá cómo se vería tu sistema</h2>
+        <p class="">Contanos qué querés automatizar o qué Excel querés transformar. Te respondemos con una propuesta clara de pago único y una muestra visual.</p>
+        <ul class="dark-list">
+          <li><span>✓</span> <span class="">Cualquier rubro o necesidad puntual</span></li>
+          <li><span>✓</span> <span class="">Actualización de planillas Excel a sistema</span></li>
+          <li><span>✓</span> <span class="">Pago único, sin mensualidades</span></li>
+          <li><span>✓</span> <span class="">Te mostramos cómo se vería antes de avanzar</span></li>
+        </ul>
+      </div>
+
+      <div class="quote-form-card">
+        <h3 style="font-size:19px; font-weight:700; margin-bottom:4px;" class="">Solicitar cotización</h3>
+        <p style="font-size:13px; color:var(--text-secondary); margin-bottom:16px;" class="">Completá estos datos y enviános tu consulta directo por WhatsApp.</p>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="q-name" class="">Tu nombre o negocio *</label>
+            <input type="text" class="form-control" id="q-name" placeholder="Ej: Juan / Distribuidora Sur">
+          </div>
+          <div class="form-group">
+            <label for="q-contact" class="">WhatsApp o Email *</label>
+            <input type="text" class="form-control" id="q-contact" placeholder="Ej: +54 9 11 1234-5678">
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="q-type" class="">¿Qué necesitás?</label>
+            <select class="form-control" id="q-type">
+              <option value="Sistema automático a medida (Pago único)">Sistema automático a medida (Pago único)</option>
+              <option value="Actualizar mi Excel a un sistema automático">Actualizar mi Excel a un sistema automático</option>
+              <option value="Automatizar una tarea repetitiva">Automatizar una tarea repetitiva</option>
+              <option value="Otra consulta">Otra consulta</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="q-rubro" class="">Rubro</label>
+            <input type="text" class="form-control" id="q-rubro" placeholder="Ej: Comercio, Taller, Turnos...">
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="q-desc" class="">Contanos qué hace tu Excel o qué querés automatizar *</label>
+          <textarea class="form-control" id="q-desc" placeholder="Ej: Quiero controlar stock, ventas y caja en un sistema simple sin pagar cuotas mensuales..."></textarea>
+        </div>
+
+        <label style="display:flex; align-items:center; gap:8px; font-size:13px; cursor:pointer; user-select:none; margin-bottom:12px;">
+          <input type="checkbox" id="q-preview-check" checked="">
+          <span>Quiero que me muestren cómo se vería mi sistema</span>
+        </label>
+
+        <div class="form-actions">
+          <button type="button" class="btn-whatsapp" id="btn-send-whatsapp">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path></svg>
+            <span>Enviar por WhatsApp</span>
+          </button>
+          <button type="button" class="btn-secondary" id="btn-copy-quote">Copiar pedido</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <div class="brand-logo-slot" style="width:34px; height:34px;" title="Logo"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <defs>
+    <linearGradient id="gBlue" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0f172a"></stop>
+      <stop offset="100%" stop-color="#2564cf"></stop>
+    </linearGradient>
+  </defs>
+  <circle cx="50" cy="50" r="50" fill="url(#gBlue)"></circle>
+  <text x="50" y="60" text-anchor="middle" fill="#ffffff" font-family="Segoe UI, Arial, sans-serif" font-size="29" font-weight="700" letter-spacing="1.5">SYS</text>
+</svg></div>
+        <strong class="">Sistemas a Medida — Pago Único</strong>
+      </div>
+      <span class="">Sistemas automáticos y actualización de Excel para cada necesidad.</span>
+    </div>
+  </footer>
+
+  <!-- ÍCONO FLOTANTE FINO EN LA ESQUINA INFERIOR DERECHA -->
+  <a href="https://wa.me/5491171684761?text=Hola!%20Quiero%20pedir%20cotizaci%C3%B3n%20para%20un%20sistema%20a%20medida" target="_blank" rel="noopener" class="wa-float-fine" id="wa-float-btn" aria-label="Consultar por WhatsApp" title="Consultar por WhatsApp">
+    <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38c1.45.79 3.08 1.21 4.79 1.21 5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2zm5.77 14.01c-.24.68-1.41 1.3-1.95 1.38-.5.08-1.13.11-1.82-.11-.42-.13-.96-.31-1.65-.61-2.9-1.25-4.79-4.18-4.94-4.37-.14-.2-1.18-1.57-1.18-2.99 0-1.42.74-2.12 1.01-2.41.26-.29.58-.36.77-.36.19 0 .39 0 .56.01.18.01.42-.07.66.5.24.58.82 2 .89 2.15.07.15.12.32.02.51-.1.2-.15.32-.29.49-.15.17-.31.38-.44.51-.15.15-.3.31-.13.6.17.29.76 1.25 1.63 2.02 1.12 1 2.06 1.31 2.35 1.46.29.15.46.12.63-.07.17-.2.73-.85.92-1.14.19-.29.39-.24.65-.15.27.1 1.69.8 1.98.94.29.15.48.22.55.34.07.12.07.7-.17 1.38z"></path></svg>
+  </a>
+
+  <!-- MODAL DETALLE DE SOLUCIÓN -->
+  <div class="modal-backdrop" id="preview-modal">
+    <div class="modal">
+      <div class="modal-header">
+        <div>
+          <h2 class="modal-title" id="prev-title">Detalle de solución</h2>
+          <div style="font-size:12px; color:var(--text-secondary); margin-top:2px;" id="prev-subtitle">Pago único • 100% adaptable a tu negocio</div>
+        </div>
+        <button type="button" class="modal-close" id="close-preview-modal" title="Cerrar">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+        </button>
+      </div>
+      <div class="modal-body">
+        <img id="prev-img" class="modal-photo" alt="">
+        <p id="prev-desc" style="font-size:14px; color:var(--text-primary);"></p>
+        <div class="preview-features" id="prev-features"></div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn-secondary" id="cancel-preview-modal" style="padding:8px 16px;">Cerrar</button>
+        <button type="button" class="btn-primary-solid" id="btn-quote-from-preview">Pedir cotización y ver cómo se vería</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <!-- DATOS EDITABLES DE LAS TARJETAS (PERMANECE EN EL EXPORTADO) -->
+  <script id="site-examples-data" type="application/json">[
+  {
+    "id": "excel-a-sistema",
+    "title": "Tu Excel → Sistema Automático",
+    "category": "Actualización de Excel",
+    "filter": "excel",
+    "image": "https://lh3.googleusercontent.com/d/1GwbZ2tJtHYjQ_7g13FWRk39C_RPnmoCt",
+    "short": "Convertimos tus planillas lentas con fórmulas frágiles en un sistema claro, rápido y automático.",
+    "desc": "Tomamos tu archivo Excel actual, respetamos tu lógica de negocio y lo pasamos a una herramienta moderna con carga guiada, buscador instantáneo y cálculos automáticos sin errores.",
+    "features": [
+      "Migración de tus datos",
+      "Cero fórmulas rotas",
+      "Buscador instantáneo",
+      "Pago único sin abonos"
+    ]
+  },
+  {
+    "id": "stock-ventas",
+    "title": "Stock, Precios y Ventas",
+    "category": "Comercios",
+    "filter": "comercio",
+    "image": "https://lh3.googleusercontent.com/d/1yjkdnU9I6O53qE4FOMzxfdfeng7I37xr",
+    "short": "Descuento automático de mercadería, alerta de faltantes y actualización masiva de precios.",
+    "desc": "Controlá entradas, salidas, precios por porcentaje y ventas diarias desde un solo lugar simple y adaptado a tu negocio.",
+    "features": [
+      "Descuento automático",
+      "Alertas de stock bajo",
+      "Suba de precios en 1 clic",
+      "Cierre de caja diario"
+    ]
+  },
+  {
+    "id": "turnos-agenda",
+    "title": "Turnos y Recordatorios",
+    "category": "Servicios y Salud",
+    "filter": "servicios",
+    "image": "https://lh3.googleusercontent.com/d/19zc8P2BBSZmqks6x-Y4buNKrzttiyh2x",
+    "short": "Organizá horarios sin superposiciones, historial por cliente y aviso rápido por WhatsApp.",
+    "desc": "Ideal para consultorios, peluquerías, estéticas o estudios. Todo tu día ordenado de un vistazo.",
+    "features": [
+      "Sin horarios pisados",
+      "Ficha por cliente",
+      "Aviso por WhatsApp",
+      "Vista diaria y semanal"
+    ]
+  },
+  {
+    "id": "caja-finanzas",
+    "title": "Caja, Gastos y Cobros",
+    "category": "Administración",
+    "filter": "excel",
+    "image": "https://lh3.googleusercontent.com/d/1LFvq7YeXQcirkcprqcqbn4BfWmhDYCO3",
+    "short": "Control automático de ingresos, gastos, cuentas corrientes de clientes y saldos reales.",
+    "desc": "Dejá de sumar tickets a mano. Conocé tu ganancia neta al instante y controlá quién te debe.",
+    "features": [
+      "Balance automático",
+      "Cuentas corrientes",
+      "Control de proveedores",
+      "Resumen en PDF/Excel"
+    ]
+  },
+  {
+    "id": "presupuestos",
+    "title": "Cotizador y Presupuestos",
+    "category": "Ventas y Oficios",
+    "filter": "comercio",
+    "image": "https://lh3.googleusercontent.com/d/1uMaXeQECU4Z95FdApy71mnj24KkpSUMW",
+    "short": "Calculá costos, márgenes y generá presupuestos prolijos listos para enviar en 1 clic.",
+    "desc": "Cargás ítems o medidas y el sistema calcula precios y genera el comprobante con tu marca.",
+    "features": [
+      "Cálculo automático",
+      "PDF con tu logo",
+      "Seguimiento de estados",
+      "Conversión a venta"
+    ]
+  },
+  {
+    "id": "taller-ordenes",
+    "title": "Órdenes de Taller y Repartos",
+    "category": "Talleres y Logística",
+    "filter": "servicios",
+    "image": "https://lh3.googleusercontent.com/d/1u21d7rsfh9DlwxsGEnI9mhQAaf7t3U8x",
+    "short": "Seguimiento de equipos, trabajos o entregas desde que ingresan hasta que se cobran.",
+    "desc": "Sabé en qué estado está cada orden o pedido sin buscar entre mensajes de WhatsApp ni papeles.",
+    "features": [
+      "Estados por color",
+      "Suma repuestos + mano obra",
+      "Comprobante automático",
+      "Búsqueda por cliente"
+    ]
+  }
+]</script>
+
+  <!-- ================= BARRA MOVIBLE Y MODALES DEL EDITOR (SE ELIMINAN AL EXPORTAR) ================= -->
+  
+
+  <!-- MODAL EDITAR IMAGEN / LOGO (IMAGEN O SVG) -->
+  
+
+  <!-- MODAL AGREGAR / EDITAR IMAGEN FLOTANTE PNG + CAPAS -->
+  
+
+  <!-- MODAL NOTIFICACIÓN PUBLICITARIA / CARRUSEL -->
+  
+
+  <!-- MODAL EDITAR TEXTO / ENLACE -->
+  
+
+  <!-- MODAL WHATSAPP, FAVICON Y WEB -->
+  
+
+  
+
+  <!-- SCRIPT PÚBLICO DE LA PÁGINA (PERMANECE AL EXPORTAR) -->
+  <script>
+    (function () {
+      "use strict";
+
+      const $ = (id) => document.getElementById(id);
+      let currentFilter = "all";
+      let activeExampleId = null;
+
+      function getExamples() {
+        try {
+          return JSON.parse($("site-examples-data").textContent || "[]");
+        } catch (e) {
+          return [];
+        }
+      }
+
+      function getWaNumber() {
+        return (document.body.getAttribute("data-wa") || "5491100000000").replace(/[^\d]/g, "");
+      }
+
+      window.__refreshWaLinks = function () {
+        const num = getWaNumber();
+        const floatBtn = $("wa-float-btn");
+        if (floatBtn) {
+          floatBtn.href = "https://wa.me/" + num + "?text=" + encodeURIComponent("Hola! Quiero pedir cotización para un sistema a medida");
+        }
+        const promoBtn = $("promo-notif-wa");
+        if (promoBtn && promoBtn.dataset.msg !== undefined) {
+          promoBtn.href = "https://wa.me/" + num + "?text=" + encodeURIComponent(promoBtn.dataset.msg || "Hola!");
+        }
+      };
+
+      function showToast(msg) {
+        const t = $("toast");
+        t.textContent = msg;
+        t.classList.add("show");
+        clearTimeout(showToast._t);
+        showToast._t = setTimeout(() => t.classList.remove("show"), 3000);
+      }
+
+      function esc(s) {
+        return String(s == null ? "" : s)
+          .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+      }
+
+      window.__renderPublicCards = function () {
+        const EXAMPLES = getExamples();
+        const grid = $("cards-grid");
+        if (!grid) return;
+        const list = currentFilter === "all" ? EXAMPLES : EXAMPLES.filter(x => x.filter === currentFilter);
+        grid.innerHTML = "";
+        list.forEach(item => {
+          const card = document.createElement("article");
+          card.className = "sys-card";
+          card.dataset.exId = item.id;
+          card.innerHTML = `
+            <div class="thumb-wrap">
+              <img class="thumb-img" data-ex-id="${esc(item.id)}" data-ex-field="image" src="${esc(item.image)}" alt="${esc(item.title)}" loading="lazy" onerror="this.style.opacity='0'" />
+              <div class="thumb-overlay">
+                <span class="open-pill">Ver detalles y pedir muestra →</span>
+              </div>
+            </div>
+            <div class="sys-body">
+              <h3 data-ex-id="${esc(item.id)}" data-ex-field="title">${esc(item.title)}</h3>
+              <p data-ex-id="${esc(item.id)}" data-ex-field="short">${esc(item.short)}</p>
+              <div class="sys-foot">
+                <span class="cat-tag" data-ex-id="${esc(item.id)}" data-ex-field="category">${esc(item.category)}</span>
+                <span class="pay-tag">Pago único</span>
+              </div>
+            </div>`;
+          card.addEventListener("click", () => {
+            if (document.body.classList.contains("editor-on")) return;
+            openPreview(item.id);
+          });
+          grid.appendChild(card);
+        });
+        if (typeof window.__markEditableElements === "function") {
+          window.__markEditableElements();
+        }
+      };
+
+      function openPreview(id) {
+        const item = getExamples().find(x => x.id === id);
+        if (!item) return;
+        activeExampleId = item.id;
+        $("prev-title").textContent = item.title;
+        $("prev-subtitle").textContent = item.category + " • Pago único • Te mostramos cómo se vería";
+        $("prev-img").src = item.image;
+        $("prev-img").alt = item.title;
+        $("prev-desc").textContent = item.desc;
+        $("prev-features").innerHTML = (item.features || []).map(f =>
+          `<div class="preview-feat"><span style="color:var(--accent); font-weight:700;">✓</span><span>${esc(f)}</span></div>`
+        ).join("");
+        $("preview-modal").classList.add("open");
+      }
+
+      function closePreview() {
+        $("preview-modal").classList.remove("open");
+      }
+
+      function buildMessage() {
+        const name = $("q-name").value.trim();
+        const contact = $("q-contact").value.trim();
+        const type = $("q-type").value;
+        const rubro = $("q-rubro").value.trim();
+        const desc = $("q-desc").value.trim();
+        const preview = $("q-preview-check").checked;
+        if (!name || !contact || !desc) {
+          showToast("Completá tu nombre, contacto y qué necesitás.");
+          return null;
+        }
+        let msg = `Hola! Quiero pedir una cotización:\n`;
+        msg += `• Nombre / Negocio: ${name}\n`;
+        msg += `• Contacto: ${contact}\n`;
+        msg += `• Qué busco: ${type}\n`;
+        if (rubro) msg += `• Rubro: ${rubro}\n`;
+        msg += `• Detalle: ${desc}\n`;
+        if (preview) msg += `• Quiero ver cómo se vería mi sistema.`;
+        return msg;
+      }
+
+      $("filter-pills").addEventListener("click", (e) => {
+        if (document.body.classList.contains("editor-on")) return;
+        const btn = e.target.closest(".filter-pill");
+        if (!btn) return;
+        currentFilter = btn.dataset.filter;
+        document.querySelectorAll("#filter-pills .filter-pill").forEach(b => b.classList.toggle("active", b === btn));
+        window.__renderPublicCards();
+      });
+
+      $("cta-excel-quote").addEventListener("click", () => {
+        $("q-type").value = "Actualizar mi Excel a un sistema automático";
+      });
+
+      $("close-preview-modal").addEventListener("click", closePreview);
+      $("cancel-preview-modal").addEventListener("click", closePreview);
+      $("btn-quote-from-preview").addEventListener("click", () => {
+        const item = getExamples().find(x => x.id === activeExampleId);
+        closePreview();
+        if (item) {
+          $("q-rubro").value = item.title;
+          $("q-desc").value = `Me interesa un sistema de "${item.title}" adaptado a mi negocio. Quiero ver cómo se vería.`;
+          if (item.id === "excel-a-sistema") $("q-type").value = "Actualizar mi Excel a un sistema automático";
+        }
+        location.hash = "#cotizar";
+        setTimeout(() => $("q-name").focus(), 200);
+      });
+
+      $("btn-send-whatsapp").addEventListener("click", () => {
+        if (document.body.classList.contains("editor-on")) return;
+        const msg = buildMessage();
+        if (!msg) return;
+        window.open("https://wa.me/" + getWaNumber() + "?text=" + encodeURIComponent(msg), "_blank", "noopener");
+        showToast("Abriendo WhatsApp con tu consulta");
+      });
+
+      $("btn-copy-quote").addEventListener("click", () => {
+        if (document.body.classList.contains("editor-on")) return;
+        const msg = buildMessage();
+        if (!msg) return;
+        if (navigator.clipboard && window.isSecureContext) {
+          navigator.clipboard.writeText(msg).then(() => showToast("Pedido copiado al portapapeles"));
+        } else {
+          const ta = document.createElement("textarea");
+          ta.value = msg;
+          document.body.appendChild(ta);
+          ta.select();
+          document.execCommand("copy");
+          ta.remove();
+          showToast("Pedido copiado al portapapeles");
+        }
+      });
+
+      /* Menú móvil */
+      const drawer = $("mobile-drawer");
+      $("mobile-toggle").addEventListener("click", () => drawer.classList.toggle("open"));
+      drawer.querySelectorAll("a").forEach(a => a.addEventListener("click", () => drawer.classList.remove("open")));
+
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") {
+          closePreview();
+          drawer.classList.remove("open");
+        }
+      });
+
+      /* Carrusel automático y cierre de notificación publicitaria (público) */
+      window.__initPromoCarousel = function () {
+        const notif = $("promo-notif");
+        if (!notif) return;
+
+        const closeBtn = $("promo-notif-close");
+        if (closeBtn) {
+          closeBtn.onclick = () => notif.classList.add("hidden-notif");
+        }
+
+        const carousel = $("promo-carousel");
+        if (!carousel) return;
+        const slides = carousel.querySelectorAll(".promo-carousel-slide");
+        const dots = carousel.querySelectorAll(".promo-carousel-dots button");
+        if (slides.length <= 1) return;
+
+        let idx = 0;
+        const intervalSec = parseFloat(notif.dataset.interval || "3.5") || 3.5;
+
+        function go(n) {
+          idx = (n + slides.length) % slides.length;
+          slides.forEach((s, i) => s.classList.toggle("active", i === idx));
+          dots.forEach((d, i) => d.classList.toggle("active", i === idx));
+        }
+
+        dots.forEach((d, i) => {
+          d.onclick = () => {
+            go(i);
+            restart();
+          };
+        });
+
+        function restart() {
+          clearInterval(window.__promoTimer);
+          window.__promoTimer = setInterval(() => go(idx + 1), Math.max(800, intervalSec * 1000));
+        }
+        restart();
+      };
+
+      window.__renderPublicCards();
+      window.__refreshWaLinks();
+      window.__initPromoCarousel();
+    })();
+  </script>
+
+  <!-- SCRIPT EXCLUSIVO DEL EDITOR (SE ELIMINA AUTOMÁTICAMENTE AL EXPORTAR) -->
+  
+
+</body></html>
